@@ -13,8 +13,7 @@ STATUS = {'Playable': 'play', 'In testing': 'test', 'In development': 'dev'}
 LENGTH = {'name': (2, 40), 'maker': (2, 32), 'description': (20, 200), 'link': (12, 200), 'status': (1, 20)}
 PICTURES = ('picture.png', 'picture.jpg', 'picture.webp')
 START, END = '<!-- member games: start -->', '<!-- member games: end -->'
-EMPTY = ('<p class="empty">No member games here yet. Made a game? Share it in #gaming-chat on the Candyland Discord '
-         "and we'll add it to this page.</p>")
+EMPTY = '<p class="empty">No member games here yet.</p>'
 
 
 def picture_size(data, kind):
