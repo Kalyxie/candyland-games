@@ -1,0 +1,29 @@
+# Pull requests are checked with the checker from main. Their files are only read, never run.
+name: Check the entries
+on:
+  pull_request_target:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - if: github.event_name == 'push'
+        run: python3 tools/games.py check games && python3 tools/test_games.py
+      - if: github.event_name == 'pull_request_target'
+        env:
+          NUMBER: ${{ github.event.number }}
+        run: |
+          git fetch -q origin "refs/pull/$NUMBER/head:entry"
+          git -c core.symlinks=false worktree add -q --detach ../entry entry
+          python3 tools/games.py check ../entry/games
+          git diff --name-only HEAD...entry > ../changed
+          if [ "$(cut -d/ -f1,2 ../changed | sort -u | wc -l)" != 1 ] || grep -qvE '^games/[a-z0-9-]+/[a-z.]+$' ../changed; then
+            echo "::error::Please change only your own folder inside games/."; cat ../changed; exit 1
+          fi
