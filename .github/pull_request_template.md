@@ -1,0 +1,3 @@
+- [ ] I made this game, or everyone who made it agrees.
+- [ ] The picture is mine to use.
+- [ ] If the game is for adults, its description starts with `18+`.
