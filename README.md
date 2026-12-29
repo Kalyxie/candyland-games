@@ -8,3 +8,5 @@ The list of games made by Candyland members. The **Made by our members** part of
 
 Each game has its own folder in `games/` with one small text file and one picture. The games themselves stay in their
 makers' own repos.
+
+To check every entry yourself, run `python3 tools/games.py check games`. Python is all it needs.
